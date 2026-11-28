@@ -1,0 +1,27 @@
+[package]
+name = "findly-cli"
+description = "FINDLY command line: index, search, evaluate, benchmark and dev bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "findly"
+path = "src/main.rs"
+
+[features]
+default = []
+onnx = ["findly-core/onnx"]
+download = ["findly-core/download"]
+
+[dependencies]
+findly-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing-subscriber.workspace = true
+clap = { version = "4", features = ["derive"] }
+tiny_http = "0.12"
+filetime = "0.2"
+tempfile = "3"
+rand = "0.9"

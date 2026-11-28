@@ -1,0 +1,16 @@
+{
+  "chunks": 90769,
+  "cpu_threads": 2,
+  "database_mb": 170.463176,
+  "files": 20000,
+  "files_per_second": 62.04106728964704,
+  "initial_index_seconds": 322.367117036,
+  "metadata_query_ms_max": 10.782952,
+  "query_ms_p50_distinctive_terms": 12.363535,
+  "query_ms_p50_worst_case_common_terms": 14.635689000000001,
+  "query_ms_p95_distinctive_terms": 22.251768000000002,
+  "query_ms_p95_worst_case_common_terms": 48.13626,
+  "semantic": false,
+  "unchanged_rescan_seconds": 0.62034082,
+  "workers": 1
+}

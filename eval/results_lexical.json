@@ -1,0 +1,620 @@
+{
+  "by_kind": {
+    "content": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 14,
+      "p_at_5": 0.21428571428571436,
+      "r_at_10": 1.0
+    },
+    "date+topic": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 1,
+      "p_at_5": 0.4,
+      "r_at_10": 1.0
+    },
+    "filename": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 1,
+      "p_at_5": 0.2,
+      "r_at_10": 1.0
+    },
+    "hedged": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 1,
+      "p_at_5": 0.2,
+      "r_at_10": 1.0
+    },
+    "location": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 2,
+      "p_at_5": 0.30000000000000004,
+      "r_at_10": 1.0
+    },
+    "paraphrase": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 4,
+      "p_at_5": 0.2,
+      "r_at_10": 1.0
+    },
+    "phrase": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 1,
+      "p_at_5": 0.2,
+      "r_at_10": 1.0
+    },
+    "topic": {
+      "hit_at_1": 0.6666666666666666,
+      "hit_at_5": 1.0,
+      "mrr": 0.8333333333333334,
+      "n": 3,
+      "p_at_5": 0.5333333333333333,
+      "r_at_10": 1.0
+    },
+    "type+content": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 5,
+      "p_at_5": 0.2,
+      "r_at_10": 1.0
+    },
+    "type+date": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 2,
+      "p_at_5": 0.30000000000000004,
+      "r_at_10": 1.0
+    },
+    "typo": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 2,
+      "p_at_5": 0.2,
+      "r_at_10": 1.0
+    },
+    "visual": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "n": 4,
+      "p_at_5": 0.2,
+      "r_at_10": 1.0
+    }
+  },
+  "chunks": 60,
+  "corpus_files": 37,
+  "excluding_needs_semantic": {
+    "hit_at_1": 0.972972972972973,
+    "hit_at_5": 1.0,
+    "mrr": 0.9864864864864865,
+    "n": 37,
+    "p_at_5": 0.24864864864864863,
+    "r_at_10": 1.0
+  },
+  "failed": 0,
+  "files_per_second": 24.4477436902146,
+  "indexing_seconds": 1.513432097,
+  "latency_ms_p50": 0.93881,
+  "latency_ms_p95": 1.894158,
+  "negative": [
+    {
+      "id": "n01",
+      "query": "xylophone",
+      "results": 0
+    },
+    {
+      "id": "n02",
+      "query": "pelican banjo",
+      "results": 0
+    }
+  ],
+  "ocr": true,
+  "overall": {
+    "hit_at_1": 0.975,
+    "hit_at_5": 1.0,
+    "mrr": 0.9875,
+    "n": 40,
+    "p_at_5": 0.24499999999999994,
+    "r_at_10": 1.0
+  },
+  "queries": [
+    {
+      "first_relevant_rank": 1,
+      "id": "q01",
+      "kind": "type+content",
+      "latency_ms": 1.894158,
+      "needs_semantic": false,
+      "query": "Find the PDF containing my AWS architecture diagram",
+      "top3": [
+        "Documents/Work/AWS_Cloud_Architecture.pdf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q02",
+      "kind": "type+content",
+      "latency_ms": 0.96229,
+      "needs_semantic": false,
+      "query": "Show the Excel file where I tracked my expenses",
+      "top3": [
+        "Documents/Finance/Monthly_Expenses_2026.xlsx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q03",
+      "kind": "visual",
+      "latency_ms": 1.164123,
+      "needs_semantic": false,
+      "query": "Find the screenshot of the Python error",
+      "top3": [
+        "Pictures/Screenshots/screenshot_python_error.png"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q04",
+      "kind": "content",
+      "latency_ms": 2.646491,
+      "needs_semantic": false,
+      "query": "Find the resume I used for my internship application",
+      "top3": [
+        "Documents/Career/Resume_Internship_2025.docx",
+        "Documents/Career/Resume_FullTime_2026.docx",
+        "Downloads/internship_offer_letter.txt"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q05",
+      "kind": "type+content",
+      "latency_ms": 1.263727,
+      "needs_semantic": false,
+      "query": "Find the presentation explaining cloud computing",
+      "top3": [
+        "Documents/Talks/Cloud_Computing_Intro.pptx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q06",
+      "kind": "topic",
+      "latency_ms": 1.82592,
+      "needs_semantic": false,
+      "query": "Show me documents related to my machine learning project",
+      "top3": [
+        "University/ML_Project/project_report.docx",
+        "Documents/Personal/book_list.docx",
+        "University/ML_Project/train_config.json"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q07",
+      "kind": "visual",
+      "latency_ms": 0.399767,
+      "needs_semantic": false,
+      "query": "Find that image of a car I downloaded",
+      "top3": [
+        "Downloads/red_sports_car.jpg"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q08",
+      "kind": "date+topic",
+      "latency_ms": 1.355595,
+      "needs_semantic": false,
+      "query": "Files I modified recently related to cybersecurity",
+      "top3": [
+        "University/Security/cybersecurity_policy.pdf",
+        "Documents/Work/cloud_security_checklist.md"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q09",
+      "kind": "content",
+      "latency_ms": 1.722187,
+      "needs_semantic": false,
+      "query": "Find the document containing the comparison between AES and RSA",
+      "top3": [
+        "University/Security/AES_vs_RSA_comparison.docx",
+        "Documents/Work/password_manager_comparison.txt"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q10",
+      "kind": "phrase",
+      "latency_ms": 0.276597,
+      "needs_semantic": false,
+      "query": "\"rotate access keys\"",
+      "top3": [
+        "Documents/Work/cloud_security_checklist.md"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q11",
+      "kind": "visual",
+      "latency_ms": 0.8651099999999999,
+      "needs_semantic": false,
+      "query": "Images containing a phone number",
+      "top3": [
+        "Pictures/Screenshots/Screenshot_contact_card.png"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q12",
+      "kind": "location",
+      "latency_ms": 0.9958910000000001,
+      "needs_semantic": false,
+      "query": "invoice saved in Downloads",
+      "top3": [
+        "Downloads/invoice_hosting_october.pdf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q13",
+      "kind": "type+content",
+      "latency_ms": 0.355426,
+      "needs_semantic": false,
+      "query": "Presentation about NLP",
+      "top3": [
+        "University/NLP/NLP_Lecture_Transformers.pptx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q14",
+      "kind": "visual",
+      "latency_ms": 1.164387,
+      "needs_semantic": false,
+      "query": "Screenshot showing an error message",
+      "top3": [
+        "Pictures/Screenshots/screenshot_python_error.png"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q15",
+      "kind": "content",
+      "latency_ms": 2.544541,
+      "needs_semantic": false,
+      "query": "The file containing the Python installation problem",
+      "top3": [
+        "Documents/Dev/python_installation_problem.md",
+        "Pictures/Screenshots/screenshot_python_error.png",
+        "Documents/Career/Resume_FullTime_2026.docx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q16",
+      "kind": "type+content",
+      "latency_ms": 1.099741,
+      "needs_semantic": false,
+      "query": "That presentation with the neural network diagram",
+      "top3": [
+        "University/NLP/NLP_Lecture_Transformers.pptx",
+        "Documents/Talks/Cloud_Computing_Intro.pptx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q17",
+      "kind": "topic",
+      "latency_ms": 1.412523,
+      "needs_semantic": false,
+      "query": "Documents where I mentioned cloud security",
+      "top3": [
+        "Documents/Work/cloud_security_checklist.md",
+        "Documents/Work/AWS_Cloud_Architecture.pdf",
+        "University/Security/cybersecurity_policy.pdf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q18",
+      "kind": "typo",
+      "latency_ms": 1.247808,
+      "needs_semantic": false,
+      "query": "kubernets notes",
+      "top3": [
+        "Documents/Dev/kubernetes_notes.html",
+        "Documents/Work/azure_migration_notes.docx",
+        "Documents/Dev/meeting_notes.rtf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q19",
+      "kind": "typo",
+      "latency_ms": 1.116293,
+      "needs_semantic": false,
+      "query": "architechture pdf",
+      "top3": [
+        "Documents/Work/AWS_Cloud_Architecture.pdf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q20",
+      "kind": "filename",
+      "latency_ms": 0.304707,
+      "needs_semantic": false,
+      "query": "IMG_2041",
+      "top3": [
+        "Pictures/Holiday/IMG_2041.jpg"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q21",
+      "kind": "type+date",
+      "latency_ms": 0.12155300000000001,
+      "needs_semantic": false,
+      "query": "Excel files from the past month",
+      "top3": [
+        "Documents/Finance/Monthly_Expenses_2026.xlsx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q22",
+      "kind": "type+date",
+      "latency_ms": 0.135275,
+      "needs_semantic": false,
+      "query": "screenshots from the past week",
+      "top3": [
+        "Pictures/Screenshots/screenshot_python_error.png",
+        "Pictures/Screenshots/screenshot_build_success.png"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q23",
+      "kind": "content",
+      "latency_ms": 1.25943,
+      "needs_semantic": false,
+      "query": "internship offer letter",
+      "top3": [
+        "Downloads/internship_offer_letter.txt",
+        "Documents/Career/cover_letter_acme.docx",
+        "Documents/Career/Resume_Internship_2025.docx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q24",
+      "kind": "hedged",
+      "latency_ms": 0.784777,
+      "needs_semantic": false,
+      "query": "I think it was a PDF about the hosting invoice",
+      "top3": [
+        "Downloads/invoice_hosting_october.pdf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q25",
+      "kind": "content",
+      "latency_ms": 0.745533,
+      "needs_semantic": false,
+      "query": "sprint retro notes",
+      "top3": [
+        "Documents/Dev/meeting_notes.rtf",
+        "Documents/Work/azure_migration_notes.docx",
+        "Documents/Dev/kubernetes_notes.html"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q26",
+      "kind": "content",
+      "latency_ms": 0.85472,
+      "needs_semantic": false,
+      "query": "nginx proxy config",
+      "top3": [
+        "Documents/Dev/nginx.conf.txt",
+        "Documents/Dev/python_installation_problem.md",
+        "University/ML_Project/train_config.json"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q27",
+      "kind": "content",
+      "latency_ms": 1.1172689999999998,
+      "needs_semantic": false,
+      "query": "learning rate experiments",
+      "top3": [
+        "University/ML_Project/experiments.md",
+        "University/ML_Project/train_config.json",
+        "University/ML_Project/project_report.docx"
+      ]
+    },
+    {
+      "first_relevant_rank": 2,
+      "id": "q28",
+      "kind": "topic",
+      "latency_ms": 0.6150599999999999,
+      "needs_semantic": false,
+      "query": "churn prediction",
+      "top3": [
+        "Documents/Career/Resume_Internship_2025.docx",
+        "University/ML_Project/project_report.docx",
+        "University/ML_Project/train_config.json"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q29",
+      "kind": "content",
+      "latency_ms": 0.860892,
+      "needs_semantic": false,
+      "query": "how much I spent on groceries",
+      "top3": [
+        "Documents/Finance/Monthly_Expenses_2026.xlsx",
+        "Documents/Personal/grocery_list.txt"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q30",
+      "kind": "paraphrase",
+      "latency_ms": 1.2408000000000001,
+      "needs_semantic": false,
+      "query": "symmetric encryption vs public key crypto",
+      "top3": [
+        "University/Security/AES_vs_RSA_comparison.docx",
+        "Documents/Work/AWS_Cloud_Architecture.pdf",
+        "Documents/Work/password_manager_comparison.txt"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q31",
+      "kind": "location",
+      "latency_ms": 0.631294,
+      "needs_semantic": false,
+      "query": "photos from my beach holiday",
+      "top3": [
+        "Pictures/Holiday/beach_sunset.jpg",
+        "Pictures/Holiday/IMG_2041.jpg"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q32",
+      "kind": "content",
+      "latency_ms": 0.760657,
+      "needs_semantic": false,
+      "query": "password policy",
+      "top3": [
+        "University/Security/cybersecurity_policy.pdf",
+        "Documents/Personal/car_insurance_renewal.docx",
+        "Documents/Work/employee_handbook.pdf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q33",
+      "kind": "content",
+      "latency_ms": 0.93881,
+      "needs_semantic": false,
+      "query": "train tickets for the offsite",
+      "top3": [
+        "Documents/Talks/team_offsite_agenda.pptx",
+        "Pictures/Screenshots/screenshot_python_error.png",
+        "University/ML_Project/train_config.json"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q34",
+      "kind": "content",
+      "latency_ms": 0.487947,
+      "needs_semantic": false,
+      "query": "Lisbon trip",
+      "top3": [
+        "Documents/Personal/travel_plan_lisbon.md"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q35",
+      "kind": "content",
+      "latency_ms": 0.6375909999999999,
+      "needs_semantic": false,
+      "query": "car insurance",
+      "top3": [
+        "Documents/Personal/car_insurance_renewal.docx",
+        "Downloads/red_sports_car.jpg"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q36",
+      "kind": "content",
+      "latency_ms": 0.797865,
+      "needs_semantic": false,
+      "query": "remote work policy",
+      "top3": [
+        "Documents/Work/employee_handbook.pdf",
+        "University/Security/cybersecurity_policy.pdf",
+        "Documents/Personal/car_insurance_renewal.docx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q37",
+      "kind": "content",
+      "latency_ms": 0.827492,
+      "needs_semantic": false,
+      "query": "acme sales pipeline",
+      "top3": [
+        "Documents/Work/Q3_sales_pipeline.xlsx",
+        "Documents/Career/cover_letter_acme.docx",
+        "Documents/Dev/meeting_notes.rtf"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q38",
+      "kind": "paraphrase",
+      "latency_ms": 0.763229,
+      "needs_semantic": true,
+      "query": "deep learning lecture slides",
+      "top3": [
+        "University/NLP/NLP_Lecture_Transformers.pptx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q39",
+      "kind": "paraphrase",
+      "latency_ms": 1.099529,
+      "needs_semantic": true,
+      "query": "keeping cloud accounts safe",
+      "top3": [
+        "Documents/Work/cloud_security_checklist.md",
+        "Documents/Work/Q3_sales_pipeline.xlsx",
+        "Documents/Talks/Cloud_Computing_Intro.pptx"
+      ]
+    },
+    {
+      "first_relevant_rank": 1,
+      "id": "q40",
+      "kind": "paraphrase",
+      "latency_ms": 0.8512040000000001,
+      "needs_semantic": true,
+      "query": "job application letter",
+      "top3": [
+        "Documents/Career/cover_letter_acme.docx",
+        "University/NLP/NLP_Lecture_Transformers.pptx",
+        "Downloads/readme_old_project.md"
+      ]
+    }
+  ],
+  "semantic": false
+}

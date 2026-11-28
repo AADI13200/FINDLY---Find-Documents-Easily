@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* FINDLY design tokens. One accent, neutral surfaces, contrast checked for WCAG AA. */
+:root {
+  --bg: oklch(0.992 0.002 286);
+  --bg-elev: oklch(1 0 0);
+  --bg-subtle: oklch(0.967 0.003 286);
+  --bg-hover: oklch(0.948 0.004 286);
+  --bg-active: oklch(0.93 0.008 286);
+  --border: oklch(0.912 0.004 286);
+  --border-strong: oklch(0.85 0.006 286);
+  --text: oklch(0.21 0.006 286);
+  --text-muted: oklch(0.47 0.012 286);
+  --text-faint: oklch(0.6 0.01 286);
+  --accent: oklch(0.55 0.2 282);
+  --accent-soft: oklch(0.95 0.035 282);
+  --accent-fg: oklch(0.99 0 0);
+  --ring: oklch(0.62 0.18 282 / 0.55);
+  --hl: oklch(0.93 0.09 95);
+  --hl-text: oklch(0.25 0.04 80);
+  --ok: oklch(0.6 0.14 155);
+  --warn: oklch(0.7 0.15 70);
+  --danger: oklch(0.58 0.2 25);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -8px oklch(0 0 0 / 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: oklch(0.165 0.004 286);
+  --bg-elev: oklch(0.2 0.005 286);
+  --bg-subtle: oklch(0.205 0.005 286);
+  --bg-hover: oklch(0.245 0.006 286);
+  --bg-active: oklch(0.28 0.012 282);
+  --border: oklch(0.27 0.006 286);
+  --border-strong: oklch(0.34 0.008 286);
+  --text: oklch(0.955 0.003 286);
+  --text-muted: oklch(0.72 0.01 286);
+  --text-faint: oklch(0.58 0.01 286);
+  --accent: oklch(0.7 0.16 282);
+  --accent-soft: oklch(0.3 0.06 282);
+  --accent-fg: oklch(0.16 0.01 282);
+  --ring: oklch(0.7 0.16 282 / 0.6);
+  --hl: oklch(0.42 0.08 85);
+  --hl-text: oklch(0.97 0.03 90);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px -12px oklch(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-subtle: var(--bg-subtle);
+  --color-hover: var(--bg-hover);
+  --color-active: var(--bg-active);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-hl: var(--hl);
+  --color-hl-fg: var(--hl-text);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --shadow-panel: var(--shadow);
+  --animate-in: fade-in 140ms ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+input, textarea, [data-selectable] { user-select: text; }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; border-radius: 6px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); background-clip: content-box; }
+
+mark { background: var(--hl); color: var(--hl-text); border-radius: 3px; padding: 0 2px; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

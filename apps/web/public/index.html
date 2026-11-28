@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FINDLY — Find anything. Remember nothing.</title>
+  <meta name="description" content="Search your files by what you remember, not by what you named them. FINDLY is a private, local-first file finder for Windows." />
+  <meta property="og:title" content="FINDLY — Your files are everywhere. FINDLY brings them back." />
+  <meta property="og:description" content="Search by what you remember, not by what you named it. Private, on-device file search." />
+  <meta property="og:image" content="/screens/search-ocr.webp" />
+  <meta name="theme-color" content="#1b1b20" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="FINDLY home">
+        <img src="/favicon.svg" width="26" height="26" alt="" /> FINDLY
+      </a>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn primary small cta" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero wrap">
+      <span class="eyebrow"><b>●</b> Private by design · works offline</span>
+      <h1>Your files are everywhere. FINDLY brings them back.</h1>
+      <p class="lede">Search by what you remember, not by what you named it. FINDLY understands your files and helps you find the right one in seconds.</p>
+      <div class="actions">
+        <a class="btn primary" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download FINDLY
+        </a>
+        <a class="btn secondary" href="#how">See how it works</a>
+      </div>
+      <p class="note">Free · Windows 10 and 11 · No account needed</p>
+      <figure class="shot">
+        <img src="/screens/search-ocr.webp" width="1180" height="760" alt="FINDLY showing a screenshot of a Python error found by searching 'screenshot of the python error', with the reasons it was found: text recognised in the image, filename, and folder." />
+        <figcaption>The actual app: the error text was read from the screenshot on-device, and FINDLY shows exactly why it matched.</figcaption>
+      </figure>
+    </div>
+
+    <section id="examples">
+      <div class="wrap">
+        <div class="kicker">Search by memory</div>
+        <h2>Describe the file the way you remember it.</h2>
+        <p class="sub">What was inside, what kind of file it was, roughly when, or where you saved it. FINDLY turns that into a precise search.</p>
+        <div class="examples">
+          <div class="ex"><div class="q">PDF containing my AWS architecture diagram</div><div class="found">→ <code>AWS_Cloud_Architecture.pdf</code></div><div class="why">PDF filter · content mentions “aws”, “architecture”, “diagram” on page 1</div></div>
+          <div class="ex"><div class="q">Screenshot of the Python error</div><div class="found">→ <code>screenshot_python_error.png</code></div><div class="why">Text recognised in the image contains “error”</div></div>
+          <div class="ex"><div class="q">Spreadsheets from the past month</div><div class="found">→ <code>Monthly_Expenses_2026.xlsx</code></div><div class="why">Spreadsheet · modified within the last 30 days</div></div>
+          <div class="ex"><div class="q">kubernets notes</div><div class="found">→ <code>kubernetes_notes.html</code></div><div class="why">Typo corrected · also searched “kubernetes”</div></div>
+          <div class="ex"><div class="q">I think it was a PDF about the hosting invoice</div><div class="found">→ <code>invoice_hosting_october.pdf</code></div><div class="why">“I think” makes the PDF hint a preference, not a filter</div></div>
+          <div class="ex"><div class="q">“rotate access keys”</div><div class="found">→ <code>cloud_security_checklist.md</code></div><div class="why">Contains the exact phrase</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="kicker">How it works</div>
+        <h2>Three steps. Nothing leaves your computer.</h2>
+        <div class="steps">
+          <div class="step"><h3>Choose folders</h3><p>Pick the folders FINDLY may read: Documents, Downloads, a project folder. It never indexes your whole computer on its own.</p></div>
+          <div class="step"><h3>FINDLY reads them locally</h3><p>It extracts text from documents, slides and spreadsheets, reads text in images with on-device OCR, and builds a private index. After the first pass, only changed files are re-read.</p></div>
+          <div class="step"><h3>Search by memory</h3><p>Type what you remember. Keyword relevance, filename matching, file type, dates and location are combined into one ranking, and every result says why it matched.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="kicker">Features</div>
+        <h2>Built for how people actually forget files.</h2>
+        <div class="features">
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>Hybrid ranking</h3><p>BM25 keyword relevance, word coverage, fuzzy filename matching, file type, dates and folder signals, combined with tunable weights.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11h6M9 15h4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg><h3>Explains every result</h3><p>Each reason shown comes from a signal that actually fired: the words found, the page or slide, the date that matched. Nothing is made up.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h10"/></svg><h3>Reads text in images</h3><p>Screenshots, scanned receipts and photos of whiteboards become searchable through on-device OCR.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg><h3>Understands time and type</h3><p>“Excel files from October”, “documents modified last week”, “saved in Downloads” become exact filters, with no AI guesswork.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 15 2 2 3-3"/></svg><h3>Forgiving search</h3><p>Typo correction from your own files' vocabulary, light stemming, synonyms such as resume ↔ CV, and identifiers like <i>ModuleNotFoundError</i> split into words.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><h3>Keyboard first</h3><p>A global shortcut opens a quick-search window from anywhere. Arrow keys, Enter to open, Ctrl+Enter to show the file in its folder.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><h3>Always up to date</h3><p>Watches your folders for changes, re-reads only what changed, removes deleted files, and recognises duplicates by content.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg><h3>Optional semantic search</h3><p>Download a small multilingual embedding model once (~135 MB) to find files by meaning. It runs on your CPU, entirely offline.</p></div>
+          <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg><h3>Gentle on your laptop</h3><p>Background indexing with Low / Balanced / High intensity, pause and resume, and a size limit for very large files.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap privacy">
+        <div>
+          <div class="kicker">Privacy</div>
+          <h2>Your files never leave your computer.</h2>
+          <p class="sub">FINDLY has no account, no cloud processing and no telemetry. Indexing, OCR and semantic search all run on your device.</p>
+          <ul class="checks">
+            <li>Original files are opened read-only: never moved, changed or deleted.</li>
+            <li>Documents' scripts and macros are never executed.</li>
+            <li>You choose exactly which folders FINDLY can read.</li>
+            <li>Remove a folder, or delete the whole index, any time.</li>
+          </ul>
+        </div>
+        <div class="ledger" aria-label="Where your data is stored">
+          <div><span>File names, paths and dates</span><span>On this device</span></div>
+          <div><span>Extracted text and OCR text</span><span>On this device</span></div>
+          <div><span>Semantic vectors (embeddings)</span><span>On this device</span></div>
+          <div><span>Search history</span><span>On this device</span></div>
+          <div><span>Telemetry and analytics</span><span>None</span></div>
+          <div><span>Network use</span><span class="neutral">Model download and update checks, only when you ask</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats">
+      <div class="wrap">
+        <div class="kicker">Supported formats</div>
+        <h2>Reads the files you actually have.</h2>
+        <div class="formats">
+          <div class="fmt"><h3>Documents</h3><p>Full text, titles, headers and comments.</p><div class="tags"><span>PDF</span><span>DOCX</span><span>TXT</span><span>Markdown</span><span>RTF</span></div></div>
+          <div class="fmt"><h3>Spreadsheets</h3><p>Sheet names, column headers and cell values.</p><div class="tags"><span>XLSX</span><span>XLS</span><span>ODS</span><span>CSV</span></div></div>
+          <div class="fmt"><h3>Presentations</h3><p>Slide titles, slide text and speaker notes.</p><div class="tags"><span>PPTX</span></div></div>
+          <div class="fmt"><h3>Images</h3><p>Text via OCR, dimensions and photo dates.</p><div class="tags"><span>PNG</span><span>JPG</span><span>WEBP</span><span>BMP</span><span>TIFF</span></div></div>
+          <div class="fmt"><h3>Data &amp; web</h3><p>Values and keys; scripts in HTML are ignored.</p><div class="tags"><span>JSON</span><span>XML</span><span>HTML</span><span>Code files</span></div></div>
+          <div class="fmt"><h3>Everything else</h3><p>Found by name, type, folder, size and dates.</p><div class="tags"><span>Any file</span></div></div>
+        </div>
+        <p class="sub" style="font-size:14px">Scanned PDFs without a text layer are currently found by name and details only; OCR for scanned PDF pages is planned.</p>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="wrap">
+        <div class="kicker">Screenshots</div>
+        <h2>Calm, fast, and out of your way.</h2>
+        <div class="gallery">
+          <figure><img src="/screens/search-dark.webp" loading="lazy" width="1180" height="760" alt="Dark mode search results for 'presentation with the neural network diagram'." /><figcaption>Dark mode, with matched words highlighted in the slide text.</figcaption></figure>
+          <figure><img src="/screens/quick-search.webp" loading="lazy" width="1180" height="760" alt="The quick search window opened over the app by a global keyboard shortcut." /><figcaption>Quick search from anywhere with a global shortcut.</figcaption></figure>
+          <figure><img src="/screens/search-typo.webp" loading="lazy" width="1180" height="760" alt="Search for a misspelled word showing the corrected term and results." /><figcaption>Typos are corrected using words that actually occur in your files.</figcaption></figure>
+          <figure><img src="/screens/settings-privacy.webp" loading="lazy" width="1180" height="760" alt="The privacy screen listing where each kind of data is stored." /><figcaption>A privacy screen that says exactly where everything is stored.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="download">
+      <div class="wrap">
+        <div class="kicker">Download</div>
+        <h2>Start finding things again.</h2>
+        <p class="sub">FINDLY is free. Install it, choose a few folders, and search a minute later.</p>
+        <div class="platforms">
+          <div class="platform"><h3>Windows</h3><p>Windows 10 and 11, 64-bit</p><a class="btn primary small" href="https://github.com/findly-app/findly/releases/latest">Download FINDLY</a></div>
+          <div class="platform soon"><h3>macOS</h3><p>Planned. The engine already builds cross-platform.</p><span class="btn secondary small" aria-disabled="true">Coming later</span></div>
+          <div class="platform soon"><h3>Linux</h3><p>Planned. The engine already builds cross-platform.</p><span class="btn secondary small" aria-disabled="true">Coming later</span></div>
+        </div>
+        <p class="reqs">Runs on typical laptops with 8 GB of RAM. Semantic search is optional and runs on the CPU.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="kicker">FAQ</div>
+        <h2>Questions, answered.</h2>
+        <div class="faq">
+          <details><summary>Does FINDLY upload my files?</summary><p>No. Files, extracted text, embeddings and search history are stored in a local database on your computer. FINDLY only uses the network when you choose to download a semantic model or check for updates, and neither request includes anything about your files.</p></details>
+          <details><summary>Will it change or move my files?</summary><p>No. FINDLY opens files read-only. Removing a folder, a file or the whole index only deletes FINDLY's own index data.</p></details>
+          <details><summary>Do I need an AI subscription or internet connection?</summary><p>No. Search works fully offline with no paid AI service. Optional semantic search uses a small model that you download once and run locally.</p></details>
+          <details><summary>Why did a file show up in my results?</summary><p>Select it and look at “Why this file was found”. Each line corresponds to a real ranking signal, such as words found on a specific page, a matching filename, or a date that fits your query.</p></details>
+          <details><summary>How fast is it?</summary><p>In our benchmark on a 2-core machine with 20,000 synthetic documents, median search time was about 12 ms and 95% of searches finished within about 22 ms (keyword mode). Initial indexing ran at about 60 files per second with one worker; re-checking 20,000 unchanged files took under a second. Your results will depend on your hardware and files.</p></details>
+          <details><summary>Will indexing slow down my computer?</summary><p>Indexing runs in the background at a level you choose (Low, Balanced or High) and can be paused at any time. After the first pass, FINDLY only re-reads files that changed.</p></details>
+          <details><summary>Which languages does it support?</summary><p>Keyword search works with text in any language. OCR supports the Tesseract languages you enable. The optional semantic model is multilingual. The interface is currently in English and ready for translation.</p></details>
+          <details><summary>How do I remove everything FINDLY knows?</summary><p>Settings → Storage &amp; index → Delete index. Uninstalling FINDLY and deleting its data folder removes it completely.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 FINDLY contributors</span>
+      <nav aria-label="Footer">
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="https://github.com/findly-app/findly/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/findly-app/findly">Source</a>
+        <a href="mailto:support@findly.app">Contact &amp; support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

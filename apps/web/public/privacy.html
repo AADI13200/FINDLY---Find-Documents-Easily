@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy policy — FINDLY</title>
+  <meta name="description" content="How FINDLY handles your data: everything stays on your device." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" width="26" height="26" alt="" /> FINDLY</a><a class="btn secondary small cta" href="/">Back to home</a></div></header>
+  <main class="legal">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: [DATE] · Applies to FINDLY desktop version 0.1 and the findly.app website</p>
+    <p class="template"><strong>Template:</strong> this policy describes how the software actually behaves. Fill in the bracketed fields and have it reviewed by counsel for the jurisdictions where you distribute FINDLY before publishing.</p>
+
+    <h2>Summary</h2>
+    <p>FINDLY is a desktop application that indexes folders you choose, on your own computer. We do not receive your files, their contents, your search queries or your index. FINDLY has no user accounts and collects no telemetry.</p>
+
+    <h2>Data the app processes on your device</h2>
+    <ul>
+      <li><strong>File metadata</strong>: names, paths, sizes, types and dates of files in the folders you select.</li>
+      <li><strong>Extracted content</strong>: text read from your documents and, if OCR is enabled, text recognised in images.</li>
+      <li><strong>Embeddings</strong>: numeric vectors computed from that text by a local model, if you enable semantic search.</li>
+      <li><strong>Search history and feedback</strong>: recent queries and which results you opened or marked as not relevant. You can disable or clear this in Settings.</li>
+    </ul>
+    <p>All of this is stored in a SQLite database in the application data folder shown under Settings → Privacy (on Windows, under <code>%APPDATA%</code>). It never leaves your device through FINDLY. Removing a folder deletes its index data; Settings → Storage → Delete index removes all of it. Your original files are only ever read; FINDLY does not move, modify or delete them.</p>
+
+    <h2>Network connections</h2>
+    <p>The app makes network requests only in these cases, and only when you initiate them:</p>
+    <ul>
+      <li><strong>Downloading a semantic search model</strong> from the model host listed in the app (currently Hugging Face). The request contains standard HTTP information (such as your IP address) and no information about your files. The model host's own privacy policy applies to that request.</li>
+      <li><strong>Checking for updates</strong> from [UPDATE SERVER]. The request contains the app version, operating system and CPU architecture.</li>
+    </ul>
+    <p>FINDLY does not contain analytics, advertising, crash-reporting or tracking SDKs. If optional, opt-in diagnostics are ever added, they will be off by default, will never include file names or contents, and this policy will be updated first.</p>
+
+    <h2>Optional cloud features</h2>
+    <p>The current version has no cloud features. Any future feature that sends data off your device (for example AI-assisted search or encrypted backup) will be disabled by default and will require your explicit consent, explaining what is sent and to whom, before anything is transmitted.</p>
+
+    <h2>This website</h2>
+    <p>findly.app is a static website with no cookies, analytics or third-party scripts. Our hosting provider ([HOSTING PROVIDER]) processes standard server logs (IP address, user agent, requested page) to deliver and protect the site, retained for [RETENTION PERIOD].</p>
+
+    <h2>Children</h2>
+    <p>FINDLY does not knowingly collect any personal data from anyone, including children.</p>
+
+    <h2>Your rights</h2>
+    <p>Because we do not hold personal data from the app, there is nothing for us to access, correct or delete on our side. All app data is under your control on your device. For website log data or any questions, contact [PRIVACY CONTACT EMAIL]. Data controller: [LEGAL ENTITY NAME, ADDRESS].</p>
+
+    <h2>Changes</h2>
+    <p>We will update this page and the “Last updated” date when this policy changes, and note material changes in the release notes.</p>
+  </main>
+  <footer><div class="wrap"><span>© 2026 FINDLY contributors</span><nav><a href="/">Home</a><a href="mailto:support@findly.app">Contact</a></nav></div></footer>
+</body>
+</html>

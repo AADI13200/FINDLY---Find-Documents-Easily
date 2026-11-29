@@ -207,6 +207,17 @@ pub fn run() {
                 tracing::warn!("{e}");
             }
             app.manage(state);
+            // Closing the main window quits FINDLY. Without this, the hidden quick-search
+            // window keeps the process alive with no visible window, and the
+            // single-instance guard then swallows every later launch.
+            if let Some(main) = app.get_webview_window("main") {
+                let handle = app.handle().clone();
+                main.on_window_event(move |ev| {
+                    if let tauri::WindowEvent::CloseRequested { .. } = ev {
+                        handle.exit(0);
+                    }
+                });
+            }
             // Hide the quick window when it loses focus, like a launcher.
             if let Some(q) = app.get_webview_window("quick") {
                 let q2 = q.clone();

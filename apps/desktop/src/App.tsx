@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Download, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { isTauri, onTauriEvent } from "@/lib/api";
 import { t } from "@/lib/i18n";
@@ -6,6 +6,7 @@ import { useShortcuts } from "@/lib/shortcuts";
 import { useDebounced, useEngine } from "@/lib/store";
 import type { FileRecord } from "@/lib/types";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
 import { Sidebar, type View } from "@/components/Sidebar";
 import { SearchBar } from "@/components/SearchBar";
 import { SearchView } from "@/views/SearchView";
@@ -13,6 +14,62 @@ import { HomeView } from "@/views/HomeView";
 import { FilesView } from "@/views/FilesView";
 import { IndexingView } from "@/views/IndexingView";
 import { SettingsView } from "@/views/SettingsView";
+
+/** Checks GitHub for a newer signed release on startup and every 6 hours. */
+function UpdateBanner() {
+  const [version, setVersion] = useState<string | null>(null);
+  const [state, setState] = useState<"idle" | "installing" | "error">("idle");
+  const [hidden, setHidden] = useState(false);
+  const updateRef = useRef<{ downloadAndInstall: () => Promise<void> } | null>(null);
+
+  useEffect(() => {
+    if (!isTauri) return;
+    const check = async () => {
+      try {
+        const { check } = await import("@tauri-apps/plugin-updater");
+        const u = await check();
+        if (u) {
+          updateRef.current = u;
+          setVersion(u.version);
+        }
+      } catch {
+        /* offline or no release yet: try again later */
+      }
+    };
+    const first = window.setTimeout(check, 5000);
+    const every = window.setInterval(check, 6 * 60 * 60 * 1000);
+    return () => { window.clearTimeout(first); window.clearInterval(every); };
+  }, []);
+
+  if (!version || hidden) return null;
+  const install = async () => {
+    setState("installing");
+    try {
+      // Downloads the signed installer, verifies it, installs and restarts FINDLY.
+      await updateRef.current?.downloadAndInstall();
+    } catch {
+      setState("error");
+    }
+  };
+  return (
+    <div className="flex items-center gap-3 border-b border-line bg-accent-soft px-4 py-2 text-[12.5px] text-fg" role="status">
+      <Download className="size-4 text-accent" />
+      <span>
+        {state === "installing" ? `Installing FINDLY ${version}… FINDLY will restart automatically.`
+          : state === "error" ? "The update could not be installed. Please try again later."
+          : `FINDLY ${version} is available.`}
+      </span>
+      {state !== "installing" && (
+        <Button size="sm" className="ml-auto" onClick={install}>Update now</Button>
+      )}
+      {state !== "installing" && (
+        <button onClick={() => setHidden(true)} className="rounded-md p-1 text-faint hover:bg-hover hover:text-fg" aria-label="Dismiss">
+          <X className="size-3.5" />
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function App() {
   const { error, toastMsg, folders } = useEngine();
@@ -52,6 +109,7 @@ export default function App() {
         <Sidebar view={view} setView={(v) => { setView(v); if (v.name !== "home") setPicked(null); }} inSearch={searching}
           onSearchHistory={(q) => { setView({ name: "home" }); setQuery(q); }} />
         <main className="flex min-w-0 flex-1 flex-col">
+          <UpdateBanner />
           {!isTauri && (
             <div className="border-b border-line bg-accent-soft px-4 py-1 text-center text-[11.5px] text-accent">
               Development preview in a browser, connected to the real engine via <code className="font-mono">findly serve</code>. Opening files needs the desktop app.

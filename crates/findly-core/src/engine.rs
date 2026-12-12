@@ -56,6 +56,8 @@ struct Inner {
     registry: Registry,
     config: RwLock<AppConfig>,
     ocr: RwLock<Arc<dyn OcrEngine>>,
+    /// Platform OCR (e.g. Android ML Kit) that replaces Tesseract when set.
+    ocr_override: RwLock<Option<Arc<dyn OcrEngine>>>,
     embedder: RwLock<Option<Arc<dyn Embedder>>>,
     vectors: RwLock<Option<Arc<VectorIndex>>>,
     control: Control,
@@ -122,6 +124,7 @@ impl Engine {
                 registry: Registry::default(),
                 config: RwLock::new(cfg),
                 ocr: RwLock::new(ocr),
+                ocr_override: RwLock::new(None),
                 embedder: RwLock::new(None),
                 vectors: RwLock::new(None),
                 control: Control::default(),
@@ -911,7 +914,9 @@ impl Engine {
             cfg.indexer.tesseract_path.as_deref(),
             &cfg.indexer.ocr_languages,
         ));
-        *self.inner.ocr.write() = ocr;
+        if self.inner.ocr_override.read().is_none() {
+            *self.inner.ocr.write() = ocr;
+        }
         self.inner.active_workers.store(
             cfg.indexer.intensity.workers().min(MAX_WORKERS),
             Ordering::Relaxed,
@@ -924,6 +929,12 @@ impl Engine {
         self.inner.control.bump();
         self.wake_workers();
         Ok(())
+    }
+
+    /// Use a platform OCR engine instead of the Tesseract command-line tool.
+    pub fn set_ocr_engine(&self, engine: Arc<dyn OcrEngine>) {
+        *self.inner.ocr_override.write() = Some(engine.clone());
+        *self.inner.ocr.write() = engine;
     }
 
     pub fn ocr_available(&self) -> bool {

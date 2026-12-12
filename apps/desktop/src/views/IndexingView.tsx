@@ -1,10 +1,11 @@
-import { AlertTriangle, CheckCircle2, FolderPlus, Loader2, Pause, Play, RefreshCw, RotateCcw, Square, Trash2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, Pause, Play, RefreshCw, RotateCcw, Square, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { api, os } from "@/lib/api";
+import { api } from "@/lib/api";
 import { fmtDate, fmtNumber, t } from "@/lib/i18n";
 import { useEngine } from "@/lib/store";
 import type { IndexError } from "@/lib/types";
 import { Button } from "@/components/ui/button";
+import { AddFoldersButton } from "@/components/AddFolders";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
@@ -17,17 +18,14 @@ export function IndexingView() {
   useEffect(() => { api.errors(100).then(setErrors).catch(() => {}); }, [version]);
 
   const act = (fn: () => Promise<unknown>, ok?: string) => fn().then(() => { if (ok) toast(ok); refresh(); }).catch((e) => toast(String(e?.message ?? e)));
-  const add = async () => {
-    for (const p of await os.pickFolders()) await act(() => api.addFolder(p), "Folder added — indexing started.");
-  };
   const state = progress?.state ?? "idle";
   const busy = state !== "idle" && state !== "paused";
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto max-w-[860px] space-y-6 p-6 animate-in">
+      <div className="mx-auto max-w-[860px] space-y-6 p-4 sm:p-6 animate-in">
         <section className="rounded-lg border border-line bg-elev p-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {busy ? <Loader2 className="size-5 animate-spin text-accent" /> : state === "paused" ? <Pause className="size-5 text-warn" /> : <CheckCircle2 className="size-5 text-ok" />}
             <div>
               <div className="font-semibold">{t(`status.${state}`)}</div>
@@ -38,7 +36,7 @@ export function IndexingView() {
                 {state === "idle" && `${fmtNumber(stats?.indexed ?? 0)} of ${fmtNumber(stats?.files ?? 0)} files indexed`}
               </div>
             </div>
-            <div className="ml-auto flex gap-1.5">
+            <div className="ml-auto flex flex-wrap justify-end gap-1.5">
               {state === "paused" ? (
                 <Button size="sm" variant="secondary" onClick={() => act(api.resume)}><Play /> {t("action.resume")}</Button>
               ) : (
@@ -55,7 +53,7 @@ export function IndexingView() {
         <section>
           <div className="mb-2 flex items-center">
             <h2 className="text-[11.5px] font-medium uppercase tracking-wider text-faint">Indexed folders</h2>
-            <Button size="sm" className="ml-auto" onClick={add}><FolderPlus /> Add folders</Button>
+            <AddFoldersButton size="sm" className="ml-auto" />
           </div>
           <div className="divide-y divide-line rounded-lg border border-line bg-elev">
             {folders.length === 0 && <div className="p-4 text-[13px] text-faint">No folders yet. FINDLY never indexes your whole computer — you choose exactly what it can see.</div>}
@@ -63,8 +61,9 @@ export function IndexingView() {
               <div key={f.id} className="flex items-center gap-3 px-4 py-3">
                 <Switch checked={f.enabled} onCheckedChange={(v) => act(() => api.setFolderEnabled(f.id, v))} aria-label={`Include ${f.path} in search`} />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13px] font-medium" title={f.path}>{f.path}</div>
-                  <div className="mt-0.5 flex items-center gap-2 text-[12px] text-faint">
+                  <div className="truncate text-[13px] font-medium" title={f.path}>{f.path.split(/[\\/]/).filter(Boolean).pop() ?? f.path}</div>
+                  <div className="truncate text-[11.5px] text-faint" title={f.path}>{f.path}</div>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-faint">
                     <span>{fmtNumber(f.indexed_count)} / {fmtNumber(f.file_count)} files</span>
                     {f.failed_count > 0 && <Badge tone="warn">{f.failed_count} need attention</Badge>}
                     <Badge tone={f.status === "error" ? "danger" : f.status === "idle" ? "ok" : "neutral"}>{f.status}</Badge>

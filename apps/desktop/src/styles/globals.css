@@ -104,6 +104,11 @@ mark { background: var(--hl); color: var(--hl-text); border-radius: 3px; padding
 
 }
 
+/* Phones: slightly larger text and touch targets, and no tap flash. */
+html.android { -webkit-tap-highlight-color: transparent; }
+html.android body { font-size: 15px; }
+html.android #root { zoom: 1.12; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

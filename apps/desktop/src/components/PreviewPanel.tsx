@@ -1,6 +1,6 @@
-import { Calendar, Copy, ExternalLink, FileSearch, Folder, FolderOpen, HardDrive, Image as ImageIcon, MapPin, Sparkles, Star, Tag, ThumbsDown, Trash2, Type, History, ScanText, Quote, AlertTriangle } from "lucide-react";
+import { Share2, Calendar, Copy, ExternalLink, FileSearch, Folder, FolderOpen, HardDrive, Image as ImageIcon, MapPin, Sparkles, Star, Tag, ThumbsDown, Trash2, Type, History, ScanText, Quote, AlertTriangle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { api, isTauri, os } from "@/lib/api";
+import { api, isAndroid, isTauri, os } from "@/lib/api";
 import { fmtBytes, fmtDateTime, t } from "@/lib/i18n";
 import { useEngine } from "@/lib/store";
 import type { ChunkView, FileRecord, Reason, ReasonKind, SearchResult } from "@/lib/types";
@@ -98,9 +98,15 @@ export function PreviewPanel({ result, file, query, onRemoved, onChanged }: { re
           <Button size="sm" onClick={open} disabled={!isTauri}>
             <ExternalLink /> {t("preview.open")}
           </Button>
-          <Button size="sm" variant="secondary" onClick={() => act(() => os.reveal(file.id))} disabled={!isTauri}>
-            <FolderOpen /> {t("preview.reveal")}
-          </Button>
+          {isAndroid ? (
+            <Button size="sm" variant="secondary" onClick={() => act(() => os.share(file.id))} disabled={!isTauri}>
+              <Share2 /> Share
+            </Button>
+          ) : (
+            <Button size="sm" variant="secondary" onClick={() => act(() => os.reveal(file.id))} disabled={!isTauri}>
+              <FolderOpen /> {t("preview.reveal")}
+            </Button>
+          )}
           <Tooltip content={t("preview.copy")}>
             <Button size="icon-sm" variant="secondary" aria-label={t("preview.copy")} onClick={() => act(() => os.copyPath(file), t("preview.copied"))}>
               <Copy />

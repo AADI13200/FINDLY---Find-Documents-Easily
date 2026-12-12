@@ -1,6 +1,7 @@
 import { Database, Download, Keyboard, Lock, Monitor, Moon, Plus, Sparkles, Sun, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { api, isTauri, onTauriEvent, os } from "@/lib/api";
+import { api, appVersion, isAndroid, isTauri, onTauriEvent, os, updates } from "@/lib/api";
+import { useCompact } from "@/lib/layout";
 import { fmtBytes, fmtNumber, t } from "@/lib/i18n";
 import { SHORTCUTS } from "@/lib/shortcuts";
 import { useEngine } from "@/lib/store";
@@ -25,7 +26,7 @@ const TAB_LABEL: Record<Tab, string> = {
 
 function Row({ title, desc, children }: { title: string; desc?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-6 border-b border-line py-3.5 last:border-0">
+    <div className="flex flex-wrap items-start gap-x-6 gap-y-2 border-b border-line py-3.5 last:border-0">
       <div className="min-w-0 flex-1">
         <div className="text-[13px] font-medium">{title}</div>
         {desc && <div className="mt-0.5 text-[12px] text-muted">{desc}</div>}
@@ -41,18 +42,25 @@ function Card({ children }: { children: React.ReactNode }) {
 
 export function SettingsView({ initialTab }: { initialTab?: string }) {
   const [tab, setTab] = useState<Tab>((TABS as readonly string[]).includes(initialTab ?? "") ? (initialTab as Tab) : "folders");
+  const compact = useCompact();
+  // Global shortcuts and the semantic model are desktop features.
+  const tabs = TABS.filter((k) => !(isAndroid && (k === "shortcuts" || k === "models")));
   return (
-    <div className="flex min-h-0 flex-1">
-      <nav className="w-[200px] shrink-0 space-y-px border-r border-line p-2" aria-label="Settings sections">
-        {TABS.map((k) => (
-          <button key={k} onClick={() => setTab(k)} className={cn("flex h-7 w-full items-center rounded-md px-2 text-[13px] text-muted hover:bg-hover hover:text-fg cursor-default", tab === k && "bg-active text-fg")}>
+    <div className={cn("flex min-h-0 flex-1", compact && "flex-col")}>
+      <nav className={compact ? "flex shrink-0 gap-1 overflow-x-auto border-b border-line px-2 py-2" : "w-[200px] shrink-0 space-y-px border-r border-line p-2"} aria-label="Settings sections">
+        {tabs.map((k) => (
+          <button key={k} onClick={() => setTab(k)} className={cn(
+            "flex items-center rounded-md text-[13px] text-muted hover:bg-hover hover:text-fg cursor-default",
+            compact ? "h-8 shrink-0 whitespace-nowrap px-3" : "h-7 w-full px-2",
+            tab === k && "bg-active text-fg",
+          )}>
             {TAB_LABEL[k]}
           </button>
         ))}
       </nav>
       {tab === "folders" ? <IndexingView /> : (
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-[720px] p-6 animate-in">
+          <div className="mx-auto max-w-[720px] p-4 sm:p-6 animate-in">
             <h1 className="mb-4 text-[16px] font-semibold">{TAB_LABEL[tab]}</h1>
             {tab === "exclusions" && <Exclusions />}
             {tab === "indexing" && <IndexingSettings />}
@@ -143,12 +151,12 @@ function IndexingSettings() {
           <span className="text-[12px] text-muted">MB</span>
         </div>
       </Row>
-      <Row title="Read text in images (OCR)" desc={caps?.ocr ? "Uses the bundled Tesseract engine, on this device." : "OCR engine not found. Image text will not be indexed."}>
+      <Row title="Read text in images (OCR)" desc={caps?.ocr ? (isAndroid ? "Uses Android's on-device text recognition (ML Kit). Nothing is uploaded." : "Uses the bundled Tesseract engine, on this device.") : "OCR engine not found. Image text will not be indexed."}>
         <Switch checked={cfg.indexer.ocr_enabled} disabled={!caps?.ocr} onCheckedChange={(v) => update((c) => { c.indexer.ocr_enabled = v; })} />
       </Row>
-      <Row title="OCR languages" desc="Tesseract language codes joined with +, for example eng+deu+hin.">
+      {!isAndroid && <Row title="OCR languages" desc="Tesseract language codes joined with +, for example eng+deu+hin.">
         <Input className="w-40" defaultValue={cfg.indexer.ocr_languages} onBlur={(e) => update((c) => { c.indexer.ocr_languages = e.target.value; })} />
-      </Row>
+      </Row>}
       <Row title="Index hidden files" desc="Files and folders starting with a dot.">
         <Switch checked={cfg.indexer.index_hidden} onCheckedChange={(v) => update((c) => { c.indexer.index_hidden = v; })} />
       </Row>
@@ -273,7 +281,7 @@ function Privacy() {
         <Row title="Network access" desc="Only when you choose to download an AI model or check for app updates. Neither request includes any information about your files.">{<Badge>On request</Badge>}</Row>
         <Row title="Telemetry" desc="This version collects no telemetry or analytics at all.">{<Badge tone="ok">None</Badge>}</Row>
         <Row title="AI-assisted search (cloud LLM)" desc="Not available in this version. If it is added, it will be off by default and ask for explicit consent before anything leaves your device.">{<Badge>Not available</Badge>}</Row>
-        <Row title="OCR engine" desc={caps?.ocr ? "Tesseract runs locally." : "Not installed."}>{<Badge tone={caps?.ocr ? "ok" : "neutral"}>{caps?.ocr ? "Local" : "Off"}</Badge>}</Row>
+        <Row title="OCR engine" desc={caps?.ocr ? (isAndroid ? "Google ML Kit text recognition runs on this phone." : "Tesseract runs locally.") : "Not installed."}>{<Badge tone={caps?.ocr ? "ok" : "neutral"}>{caps?.ocr ? "Local" : "Off"}</Badge>}</Row>
       </Card>
     </div>
   );
@@ -368,23 +376,22 @@ function Storage() {
 function About() {
   const { caps, toast } = useEngine();
   const [checking, setChecking] = useState(false);
+  const [version, setVersion] = useState<string | null>(null);
+  useEffect(() => { appVersion().then(setVersion).catch(() => {}); }, []);
   const check = async () => {
     setChecking(true);
     try {
-      const { check } = await import("@tauri-apps/plugin-updater");
-      const u = await check();
-      if (u) {
-        toast(`Version ${u.version} is available — downloading…`);
-        await u.downloadAndInstall();
-        toast("Update installed. Restart FINDLY to finish.");
-      } else toast("FINDLY is up to date.");
+      const u = await updates.check();
+      if (!u) toast("FINDLY is up to date.");
+      else if (isAndroid) { toast(`Version ${u.version} is available — opening the download.`); await updates.install(u); }
+      else { toast(`Installing version ${u.version}… FINDLY will restart.`); await updates.install(u); }
     } catch (e) { toast(`Could not check for updates: ${String((e as Error).message ?? e)}`); } finally { setChecking(false); }
   };
   return (
     <Card>
-      <Row title="FINDLY" desc={t("app.tagline")}><Badge>v{caps?.version}</Badge></Row>
+      <Row title="FINDLY" desc={t("app.tagline")}><Badge>v{version ?? caps?.version}</Badge></Row>
       <Row title="Supported formats" desc={caps?.supported_extensions.join(", ")}><span /></Row>
-      <Row title="Updates" desc="Checks the FINDLY release server. Sends only the app version and platform."><Button size="sm" variant="secondary" disabled={!isTauri || checking} onClick={check}>Check for updates</Button></Row>
+      <Row title="Updates" desc={isAndroid ? "Checks GitHub for a newer version. Sends nothing about your files." : "Checks the FINDLY release server. Sends only the app version and platform."}><Button size="sm" variant="secondary" disabled={!isTauri || checking} onClick={check}>Check for updates</Button></Row>
       <Row title="Licence" desc="Apache-2.0. Third-party licences are listed in THIRD_PARTY_NOTICES."><span /></Row>
     </Card>
   );

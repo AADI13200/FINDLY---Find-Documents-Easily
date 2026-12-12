@@ -7,6 +7,11 @@ import type {
 } from "./types";
 
 export const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+/** Running on an Android phone or tablet (decides platform features, not layout). */
+export const isAndroid = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+
+/** GitHub repository that publishes FINDLY releases (used for Android update checks). */
+export const RELEASES_REPO = "AADI13200/FINDLY---Find-Documents-Easily";
 
 async function invokeTauri<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
   const { invoke } = await import("@tauri-apps/api/core");
@@ -84,8 +89,23 @@ export const os = {
     }
     return navigator.clipboard.writeText(file.path);
   },
+  async share(id: number) {
+    if (isTauri) return invokeTauri<void>("share_file", { id });
+    throw new Error("Sharing requires the app.");
+  },
+  async storageStatus(): Promise<StorageStatus> {
+    if (isTauri) return invokeTauri<StorageStatus>("storage_status");
+    return { granted: true, root: "", suggestions: [] };
+  },
+  async requestStorage() {
+    if (isTauri) return invokeTauri<void>("request_storage_access");
+  },
+  async openExternal(url: string) {
+    if (isTauri) return invokeTauri<void>("open_external", { url });
+    window.open(url, "_blank", "noopener");
+  },
   async pickFolders(): Promise<string[]> {
-    if (isTauri) {
+    if (isTauri && !isAndroid) {
       const { open } = await import("@tauri-apps/plugin-dialog");
       const r = await open({ directory: true, multiple: true, title: "Choose folders for FINDLY to index" });
       if (!r) return [];
@@ -106,6 +126,55 @@ export const os = {
   },
   async hideQuick() {
     if (isTauri) return invokeTauri<void>("hide_quick");
+  },
+};
+
+export interface StorageStatus {
+  granted: boolean;
+  root: string;
+  suggestions: { label: string; path: string }[];
+}
+
+// ---- Updates
+// Desktop: signed self-update through Rust (installs and restarts).
+// Android: compare with the latest GitHub release and download the new APK in the browser.
+
+export interface AvailableUpdate {
+  version: string;
+  /** Android only: where to download the APK. */
+  url?: string;
+}
+
+function newer(a: string, b: string): boolean {
+  const pa = a.replace(/^v/, "").split(".").map(Number);
+  const pb = b.replace(/^v/, "").split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) > (pb[i] ?? 0);
+  }
+  return false;
+}
+
+/** App version as released (tauri.conf.json), or null in the browser preview. */
+export async function appVersion(): Promise<string | null> {
+  if (!isTauri) return null;
+  return (await invokeTauri<{ version: string }>("platform_info")).version;
+}
+
+export const updates = {
+  async check(): Promise<AvailableUpdate | null> {
+    if (!isTauri) return null;
+    if (!isAndroid) return invokeTauri<AvailableUpdate | null>("check_update");
+    const current = await appVersion();
+    const res = await fetch(`https://api.github.com/repos/${RELEASES_REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) return null;
+    const rel = await res.json();
+    const apk = (rel.assets ?? []).find((a: { name: string }) => a.name.toLowerCase().endsWith(".apk"));
+    if (!apk || !current || !newer(rel.tag_name ?? "", current)) return null;
+    return { version: String(rel.tag_name).replace(/^v/, ""), url: apk.browser_download_url };
+  },
+  async install(u: AvailableUpdate) {
+    if (isAndroid && u.url) return os.openExternal(u.url);
+    return invokeTauri<void>("install_update");
   },
 };
 

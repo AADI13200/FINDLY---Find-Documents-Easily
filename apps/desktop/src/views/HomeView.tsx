@@ -4,7 +4,7 @@ import { api, os } from "@/lib/api";
 import { fmtDate, fmtNumber, t } from "@/lib/i18n";
 import { useEngine } from "@/lib/store";
 import type { FileRecord } from "@/lib/types";
-import { Button } from "@/components/ui/button";
+import { AddFoldersButton } from "@/components/AddFolders";
 import { FileIcon } from "@/components/FileIcon";
 
 const EXAMPLES = [
@@ -38,20 +38,12 @@ function FileList({ title, files, onPick }: { title: string; files: FileRecord[]
 }
 
 export function Onboarding() {
-  const { refresh, toast } = useEngine();
-  const add = async () => {
-    const picked = await os.pickFolders();
-    for (const p of picked) {
-      try { await api.addFolder(p); } catch (e) { toast(String((e as Error).message ?? e)); }
-    }
-    await refresh();
-  };
   return (
-    <div className="mx-auto mt-10 max-w-md text-center animate-in">
+    <div className="mx-auto mt-10 max-w-md px-6 text-center animate-in">
       <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-accent-soft text-accent"><FolderPlus className="size-6" /></div>
       <h1 className="mt-4 text-[18px] font-semibold">{t("empty.title")}</h1>
       <p className="mt-2 text-[13px] text-muted">{t("empty.body")}</p>
-      <Button className="mt-5" onClick={add}><FolderPlus /> {t("empty.cta")}</Button>
+      <AddFoldersButton className="mt-5" label={t("empty.cta")} />
       <div className="mt-6 flex items-center justify-center gap-1.5 text-[12px] text-faint">
         <ShieldCheck className="size-3.5 text-ok" /> Index stored only on this device. Works offline.
       </div>
@@ -70,7 +62,7 @@ export function HomeView({ onExample, onPickFile }: { onExample: (q: string) => 
 
   if (folders.length === 0) return <Onboarding />;
   return (
-    <div className="mx-auto w-full max-w-[860px] px-6 pb-10 animate-in">
+    <div className="mx-auto w-full max-w-[860px] px-4 pb-10 sm:px-6 animate-in">
       <div className="mb-6">
         <h2 className="mb-2 text-[11.5px] font-medium uppercase tracking-wider text-faint">{t("home.try")}</h2>
         <div className="flex flex-wrap gap-1.5">

@@ -36,3 +36,18 @@ export function StatusPill({ onClick }: { onClick?: () => void }) {
     </button>
   );
 }
+
+/** Compact indexing indicator for the phone header. */
+export function StatusDot({ onClick }: { onClick?: () => void }) {
+  const { progress, stats } = useEngine();
+  const state = progress?.state ?? "idle";
+  const busy = state === "scanning" || state === "indexing" || state === "embedding";
+  const total = stats?.files ?? 0;
+  const pct = total > 0 ? Math.min(100, Math.round(((stats?.indexed ?? 0) / total) * 100)) : 0;
+  return (
+    <button onClick={onClick} className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[12px] text-muted hover:bg-hover" aria-label={t(`status.${state}`)}>
+      {state === "paused" ? <PauseCircle className="size-4 text-warn" /> : busy ? <Loader2 className="size-4 animate-spin text-accent" /> : <CheckCircle2 className="size-4 text-ok" />}
+      {busy && <span className="tabular-nums">{pct}%</span>}
+    </button>
+  );
+}

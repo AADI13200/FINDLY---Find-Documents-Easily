@@ -1,0 +1,15 @@
+[package]
+name = "tauri-plugin-findly-mobile"
+description = "FINDLY platform services on Android: storage access, opening files, ML Kit OCR, links"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+links = "tauri-plugin-findly-mobile"
+publish = false
+
+[dependencies]
+tauri = "2"
+serde = { version = "1", features = ["derive"] }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }

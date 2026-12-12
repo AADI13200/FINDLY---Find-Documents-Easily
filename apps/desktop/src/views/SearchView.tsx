@@ -9,6 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { Select } from "@/components/ui/select";
 import { ResultRow } from "@/components/ResultRow";
 import { PreviewPanel } from "@/components/PreviewPanel";
+import { PreviewPane } from "@/components/PreviewPane";
+import { useCompact } from "@/lib/layout";
 
 const TYPES = ["document", "spreadsheet", "presentation", "image", "code", "data"];
 
@@ -32,6 +34,8 @@ export function SearchView({ query, onFocusSearch }: { query: string; onFocusSea
   const [folder, setFolder] = useState("");
   const seq = useRef(0);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const compact = useCompact();
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const filters: UiFilters = useMemo(() => {
     const [from, to] = rangeFor(when);
@@ -88,7 +92,7 @@ export function SearchView({ query, onFocusSearch }: { query: string; onFocusSea
   return (
     <div className="flex min-h-0 flex-1">
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2">
+        <div className="flex items-center gap-2 overflow-x-auto border-b border-line px-3 py-2 sm:flex-wrap sm:px-4">
           <Select value={type} onChange={(e) => setType(e.target.value)} aria-label="File type">
             <option value="">{t("search.filter.any_type")}</option>
             {TYPES.map((c) => <option key={c} value={c}>{t(`cat.${c}`)}</option>)}
@@ -108,7 +112,7 @@ export function SearchView({ query, onFocusSearch }: { query: string; onFocusSea
           <Select value={sort} onChange={(e) => setSort(e.target.value as SortBy)} aria-label="Sort">
             {(["relevance", "modified", "name", "size"] as SortBy[]).map((s) => <option key={s} value={s}>{t(`search.sort.${s}`)}</option>)}
           </Select>
-          <div className="ml-auto flex items-center gap-2 text-[11.5px] text-faint tabular-nums">
+          <div className="ml-auto flex shrink-0 items-center gap-2 text-[11.5px] text-faint tabular-nums">
             {resp && (
               <>
                 <span>{results.length === 1 ? t("search.result") : t("search.results", { count: fmtNumber(results.length) })}</span>
@@ -150,14 +154,14 @@ export function SearchView({ query, onFocusSearch }: { query: string; onFocusSea
             </div>
           )}
           {results.map((r, i) => (
-            <ResultRow key={r.file.id} ref={(el) => { rowRefs.current[i] = el; }} r={r} selected={i === sel} onSelect={() => setSel(i)} onOpen={() => safe(() => os.open(r.file.id))} />
+            <ResultRow key={r.file.id} ref={(el) => { rowRefs.current[i] = el; }} r={r} selected={i === sel} onSelect={() => { setSel(i); if (compact) setPreviewOpen(true); }} onOpen={() => safe(() => os.open(r.file.id))} />
           ))}
         </div>
       </div>
       {current && (
-        <div className="w-[392px] shrink-0 border-l border-line bg-elev">
-          <PreviewPanel key={current.file.id} result={current} file={current.file} query={query} onRemoved={run} onChanged={run} />
-        </div>
+        <PreviewPane compact={compact} open={!compact || previewOpen} onClose={() => setPreviewOpen(false)} title={current.file.filename}>
+          <PreviewPanel key={current.file.id} result={current} file={current.file} query={query} onRemoved={() => { setPreviewOpen(false); run(); }} onChanged={run} />
+        </PreviewPane>
       )}
     </div>
   );

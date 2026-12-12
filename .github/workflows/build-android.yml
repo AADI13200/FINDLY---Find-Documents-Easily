@@ -1,9 +1,8 @@
 name: Release Android app
 
 # Actions tab → "Release Android app" → Run workflow.
-# Builds the APK for 64-bit ARM phones (practically all phones from 2017 on), signs it with
-# your keystore, and adds it to the GitHub release for the version in tauri.conf.json.
-# Installed copies show an "update available" banner and download it from there.
+# Builds the APK for 64-bit ARM phones, signs it with your keystore, and adds it to the
+# GitHub release for the version in tauri.conf.json.
 on:
   workflow_dispatch:
 
@@ -39,17 +38,18 @@ jobs:
 
       - name: Create the Android project
         working-directory: apps/desktop
-        env:
-          NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
         run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          echo "Android SDK: $ANDROID_HOME"
+          echo "Android NDK: $NDK_HOME"
           npx tauri android init --ci
           npx tauri icon src-tauri/icons/app-icon.png
 
       - name: Build APK
         working-directory: apps/desktop
-        env:
-          NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
-        run: npx tauri android build --apk --target aarch64 --ci
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          npx tauri android build --apk --target aarch64 --ci
 
       - name: Sign APK
         env:
